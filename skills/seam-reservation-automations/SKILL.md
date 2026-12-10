@@ -150,10 +150,10 @@ Find existing webhook handlers and add a Seam endpoint following the same patter
 router.post("/seam", (req, res) => {
   const { event_type, ...data } = req.body;
   switch (event_type) {
-    case "access_code.set_on_device":
-      console.log("Access code set:", data.access_code_id);
+    case "access_code.issued":
+      console.log("Access code issued:", data.access_code_id);
       break;
-    case "access_code.failed_to_set_on_device":
+    case "access_code.failed_to_issue":
       console.log("Access code failed:", data.access_code_id);
       break;
     case "device.disconnected":

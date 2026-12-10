@@ -163,10 +163,10 @@ Follow the existing webhook pattern in the codebase:
 router.post("/seam", (req, res) => {
   const { event_type, ...data } = req.body;
   switch (event_type) {
-    case "access_code.set_on_device":
+    case "access_code.issued":
       console.log("PIN set on lock:", data.access_code_id);
       break;
-    case "access_code.failed_to_set_on_device":
+    case "access_code.failed_to_issue":
       console.log("PIN failed:", data.access_code_id);
       break;
     case "device.disconnected":

@@ -357,10 +357,10 @@ def check_all_handlers_modified(modified_files_content, answer_key):
 def check_webhook_route_added(modified_files_content):
     """Check for webhook route with Seam event types."""
     seam_events = [
-        "access_code.set_on_device",
+        "access_code.issued",
         "access_method.issued",
         "device.disconnected",
-        "access_code.failed_to_set_on_device",
+        "access_code.failed_to_issue",
     ]
 
     all_content = _normalize_content("\n".join(modified_files_content.values()))

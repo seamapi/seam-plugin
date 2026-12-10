@@ -7,20 +7,20 @@
 3. **Check Console → Automation Runs** for detailed error messages.
 4. **Wait 10-30 seconds** — automations are async.
 
-## Access code status stays "unset"
+## No access_code.issued event yet
 
-The code is scheduled but not yet programmed on the lock. This is normal for future-dated codes. The lock will accept the code when `starts_at` arrives.
+The code is scheduled but not yet programmed on the lock: its `pending_mutations` list has a `deferring_creation` or `creating` entry. This is normal for future-dated codes. Seam sends `access_code.issued` once the code is on the lock, and the lock accepts the code when `starts_at` arrives.
 
-## access_code.failed_to_set_on_device
+## access_code.failed_to_issue
 
-The lock rejected the code. Common causes:
+Seam could not program the code on the lock by its start time. Seam keeps retrying and sends `access_code.issued` if a retry succeeds. Common causes:
 - Lock is offline or disconnected
 - Code slot limit reached — check `device.properties.max_active_codes_supported`
 - Battery too low on the lock
 
 ## Access code not removed after delete_data
 
-Revocation is async — the lock needs time to clear the code. Status goes through `removing` before `removed`. Can take 5-60 seconds.
+Revocation is async — the lock needs time to clear the code. The code has a `deleting` entry in `pending_mutations` until the lock confirms the removal, and then Seam sends `access_code.deleted`. Can take 5-60 seconds.
 
 ## "Invalid API key"
 

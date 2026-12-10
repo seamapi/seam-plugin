@@ -10,10 +10,10 @@ router.post("/payments", (req: Request, res: Response) => {
 router.post("/seam", (req: Request, res: Response) => {
   const event = req.body;
   switch (event.event_type) {
-    case "access_code.set_on_device":
-      console.log("Access code set:", event.access_code_id);
+    case "access_code.issued":
+      console.log("Access code issued:", event.access_code_id);
       break;
-    case "access_code.failed_to_set_on_device":
+    case "access_code.failed_to_issue":
       console.log("Access code failed:", event.access_code_id);
       break;
     case "device.disconnected":

@@ -363,7 +363,7 @@ print(','.join(c['access_code_id'] for c in codes))
 import sys, json, os
 codes = json.loads(sys.stdin.read())['access_codes']
 pre_ids = set(os.environ.get('PRE','').split(','))
-new_codes = [c for c in codes if c['access_code_id'] not in pre_ids and c.get('status') not in ('removing', 'removed')]
+new_codes = [c for c in codes if c['access_code_id'] not in pre_ids and not any(m['mutation_code'] == 'deleting' for m in c.get('pending_mutations', []))]
 if new_codes:
     print(new_codes[0]['access_code_id'])
 " 2>/dev/null || echo "")
@@ -435,10 +435,10 @@ import sys, json, os
 codes = json.loads(sys.stdin.read())['access_codes']
 code_id = os.environ.get('CODE_ID', '')
 if code_id:
-    match = [c for c in codes if c['access_code_id'] == code_id and c.get('status') not in ('removing', 'removed')]
+    match = [c for c in codes if c['access_code_id'] == code_id and not any(m['mutation_code'] == 'deleting' for m in c.get('pending_mutations', []))]
     print('ok' if match else 'missing')
 else:
-    active = [c for c in codes if c.get('status') not in ('removing', 'removed')]
+    active = [c for c in codes if not any(m['mutation_code'] == 'deleting' for m in c.get('pending_mutations', []))]
     print('ok' if active else 'missing')
 " 2>/dev/null || echo "missing")
   else
@@ -455,7 +455,7 @@ codes = json.loads(sys.stdin.read())['access_codes']
 code_id = os.environ.get('CODE_ID', '')
 new_ends = os.environ.get('NEW_ENDS', '')
 if code_id:
-    match = [c for c in codes if c['access_code_id'] == code_id and c.get('status') not in ('removing', 'removed')]
+    match = [c for c in codes if c['access_code_id'] == code_id and not any(m['mutation_code'] == 'deleting' for m in c.get('pending_mutations', []))]
     if not match:
         print('missing')
     elif new_ends and new_ends not in match[0].get('ends_at', ''):
@@ -463,7 +463,7 @@ if code_id:
     else:
         print('ok')
 else:
-    active = [c for c in codes if c.get('status') not in ('removing', 'removed')]
+    active = [c for c in codes if not any(m['mutation_code'] == 'deleting' for m in c.get('pending_mutations', []))]
     print('ok' if active else 'missing')
 " 2>/dev/null || echo "missing")
 
@@ -528,13 +528,13 @@ code_id = os.environ.get('CODE_ID', '')
 if code_id:
     # Check if our specific code is gone or removing
     match = [c for c in codes if c['access_code_id'] == code_id]
-    if not match or match[0].get('status') in ('removing', 'removed'):
+    if not match or any(m['mutation_code'] == 'deleting' for m in match[0].get('pending_mutations', [])):
         print('yes')
     else:
         print('no')
 else:
     # Fallback: check if all codes are gone
-    active = [c for c in codes if c.get('status') not in ('removing', 'removed')]
+    active = [c for c in codes if not any(m['mutation_code'] == 'deleting' for m in c.get('pending_mutations', []))]
     print('yes' if len(active) == 0 else 'no')
 " 2>/dev/null || echo "no")
 
