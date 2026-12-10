@@ -68,7 +68,7 @@ The skill should tailor all code examples to the developer's chosen language fro
 
 #### If Lower-level API:
 1. Create access code with time bounds matching reservation
-2. Set up webhook listener for `access_code.set_on_device` events
+2. Set up webhook listener for `access_code.issued` events
 3. **Verify:** Ask the developer to run `seam access-codes list`. Is the code set on the device?
 
 ### Step 4: Handle the Full Lifecycle (path-dependent)
@@ -103,7 +103,7 @@ The skill should tailor all code examples to the developer's chosen language fro
 - Error handling: device offline, code slot limits, concurrent guests
 - Webhook setup for real-time status notifications (don't poll)
 - Connect Webview integration for end-user (property manager) device onboarding
-- Monitoring: watch for `device.disconnected` and `access_code.failed_to_set_on_device` events
+- Monitoring: watch for `device.disconnected` and `access_code.failed_to_issue` events
 
 ### Error Handling
 

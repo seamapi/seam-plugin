@@ -12,8 +12,8 @@
 
 - **Code slot limits** — some locks have a max number of codes. Check `device.properties.max_active_codes_supported` and handle gracefully.
 - **Unique emails** — each guest must have a unique email. If guests don't have unique emails, use a synthetic email like `guest_{id}@yourplatform.internal`.
-- **Error monitoring** — watch for `access_code.failed_to_set_on_device` webhooks and alert your ops team.
-- **Guest notifications** — only send the door code to the guest AFTER receiving the `access_code.set_on_device` webhook. Don't send immediately after creation — it may not be on the lock yet.
+- **Error monitoring** — watch for `access_code.failed_to_issue` webhooks and alert your ops team.
+- **Guest notifications** — only send the door code to the guest AFTER receiving the `access_code.issued` webhook. Don't send immediately after creation — it may not be on the lock yet.
 - **Device disconnection** — monitor `device.disconnected` events and alert property managers.
 
 ## Setup (if not already done)

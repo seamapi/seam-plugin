@@ -167,11 +167,11 @@ Follow the existing webhook pattern in the codebase:
 router.post("/seam", (req, res) => {
   const { event_type, ...data } = req.body;
   switch (event_type) {
-    case "access_code.set_on_device":
+    case "access_code.issued":
       // Code is on the lock — safe to share with the user
-      console.log("Code set:", data.access_code_id);
+      console.log("Code issued:", data.access_code_id);
       break;
-    case "access_code.failed_to_set_on_device":
+    case "access_code.failed_to_issue":
       console.log("Code failed:", data.access_code_id);
       break;
     case "device.disconnected":
